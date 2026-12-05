@@ -6,6 +6,8 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
+import os
+
 project = 'C++ Practice - Light Years Game Engine'
 copyright = '2026, Sankar'
 author = 'Sankar'
@@ -14,13 +16,25 @@ release = '0.0.1'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
+
+plantuml_jar = os.path.abspath(
+    os.path.join(
+        os.path.dirname(__file__),
+        '..',
+        'tools',
+        'plantuml-mit-1.2026.10.jar'
+    )
+)
+
+plantuml = f'java -jar "{plantuml_jar}"'
+
 extensions = [
     'sphinx_rtd_theme',
+    'sphinxcontrib.plantuml',
 ]
 
 templates_path = ['_templates']
 exclude_patterns = []
-
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -60,3 +74,4 @@ if html_theme == 'sphinx_rtd_theme':
 
 def setup(app):
     app.add_css_file("css/custom.css")
+

@@ -86,9 +86,36 @@ It contains important methods such as</p>
 It will open the window.
 Creates a time loop and take care about FPS</p>
 <p><code class="docutils literal notranslate"><span class="pre">Render()</span></code>
-Render the main content in the sf::RenderWindow</p>
+Render the main content in the sf::RenderWindow.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Tick()</span></code>
 based on the FPS it will call the updates of the game.</p>
+<p class="plantuml">
+<img src="_images/plantuml-07eef2379265308f83bfb7fad4e8452246538d6e.png" alt="&#64;startuml
+
+class Application {
+    - m_window : RenderWindow
+    - m_frameRate : float
+    + Run() : void
+    + Update() : void
+    + Render() : void
+}
+
+class RenderWindow {
+    + Create() : bool
+    + Clear() : void
+    + Display() : void
+}
+
+class Game {
+    + Initialize() : void
+    + Update() : void
+}
+
+Application *-- RenderWindow
+Application --&gt; Game
+
+&#64;enduml"/>
+</p>
 </section>
 </section>
 
