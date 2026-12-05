@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usefull SFML commands &mdash; C++ Practice - Light Years Game Engine 0.0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=f74ee56a" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d45e8c67"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="2D Game Engine Approach" href="1_GameEngine_approach.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            C++ Practice - Light Years Game Engine
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="1_GameEngine_approach.html">2D Game Engine Approach</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usefull SFML commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#sf-renderwindow">sf::RenderWindow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#confval-.pollEvent-sf-Event"><code class="docutils literal notranslate"><span class="pre">.pollEvent(&amp;</span> <span class="pre">sf::Event)</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#confval-.isOpen"><code class="docutils literal notranslate"><span class="pre">.isOpen()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sf-videomode">sf::VideoMode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sf-clock">sf::Clock</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#confval-.restart"><code class="docutils literal notranslate"><span class="pre">.restart()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#confval-.restart-.asSeconds"><code class="docutils literal notranslate"><span class="pre">.restart().asSeconds()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sf-event">sf::Event</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">C++ Practice - Light Years Game Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Usefull SFML commands</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/2_SFML_usefull_commands.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usefull-sfml-commands">
+<h1>Usefull SFML commands<a class="headerlink" href="#usefull-sfml-commands" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>These are Usefull SFML commands we will commonly use in this tutorial</p></li>
+</ul>
+<section id="sf-renderwindow">
+<h2>sf::RenderWindow<a class="headerlink" href="#sf-renderwindow" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>The main render window to display the graphics</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">sf</span><span class="o">::</span><span class="n">RenderWindow</span><span class="w">        </span><span class="n">m_renderWindow</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>We need to give the window width and height, title of the window
+like below</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">m_renderWindow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sf</span><span class="o">::</span><span class="n">VideoMode</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">900</span><span class="p">),</span><span class="w"> </span><span class="s">"MyWindow"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-.pollEvent-sf-Event">
+<span class="sig-name descname"><span class="pre">.pollEvent(&amp;</span> <span class="pre">sf::Event)</span></span><a class="headerlink" href="#confval-.pollEvent-sf-Event" title="Link to this definition"></a></dt>
+<dd><p>It will collect the user inputs as event and store it in the <code class="docutils literal notranslate"><span class="pre">sf::Event</span></code></p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-.isOpen">
+<span class="sig-name descname"><span class="pre">.isOpen()</span></span><a class="headerlink" href="#confval-.isOpen" title="Link to this definition"></a></dt>
+<dd><p>If window opens it will return true</p>
+</dd></dl>
+
+</div></blockquote>
+</section>
+<section id="sf-videomode">
+<h2>sf::VideoMode<a class="headerlink" href="#sf-videomode" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>It will construct VideoMode with height and width, we need to supply this to <code class="docutils literal notranslate"><span class="pre">sf::RenderWindow</span></code>
+like below</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">m_renderWindow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sf</span><span class="o">::</span><span class="n">VideoMode</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">900</span><span class="p">),</span><span class="w"> </span><span class="s">"MyWindow"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="sf-clock">
+<h2>sf::Clock<a class="headerlink" href="#sf-clock" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>It will elapse time.</p>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-.restart">
+<span class="sig-name descname"><span class="pre">.restart()</span></span><a class="headerlink" href="#confval-.restart" title="Link to this definition"></a></dt>
+<dd><p>It will return <code class="docutils literal notranslate"><span class="pre">sf::Time</span></code>.
+Restart the current time and set to zero</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-.restart-.asSeconds">
+<span class="sig-name descname"><span class="pre">.restart().asSeconds()</span></span><a class="headerlink" href="#confval-.restart-.asSeconds" title="Link to this definition"></a></dt>
+<dd><p>return the time in seconds</p>
+</dd></dl>
+
+</div></blockquote>
+</section>
+<section id="sf-event">
+<h2>sf::Event<a class="headerlink" href="#sf-event" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>Defines a system event and it’s parameters. We can store the <strong>user input actions</strong> in an Event.
+for example when user closes the window, press a keyboard, mouse buttons, etc. we can store
+and call those actions in an Event instance.</p>
+<p>In the below code we can see that how the <code class="docutils literal notranslate"><span class="pre">sf::RenderWindow</span></code> gathering
+user actions and storing them in <code class="docutils literal notranslate"><span class="pre">sf::Event</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Create an Event instance</span>
+<span class="n">sf</span><span class="o">::</span><span class="n">Event</span><span class="w"> </span><span class="n">windowEvent</span><span class="p">;</span>
+
+<span class="c1">// the pollEvent method accepts argument as reference, that means</span>
+<span class="c1">// the outside windowEvent variable will update with the pollEvent method.</span>
+<span class="k">while</span><span class="p">(</span><span class="n">m_renderWindow</span><span class="p">.</span><span class="n">pollEvent</span><span class="p">(</span><span class="n">windowEvent</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">windowEvent</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">sf</span><span class="o">::</span><span class="n">Event</span><span class="o">::</span><span class="n">EventType</span><span class="o">::</span><span class="n">Closed</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">            </span><span class="n">m_renderWindow</span><span class="p">.</span><span class="n">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="1_GameEngine_approach.html" class="btn btn-neutral float-left" title="2D Game Engine Approach" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sankar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

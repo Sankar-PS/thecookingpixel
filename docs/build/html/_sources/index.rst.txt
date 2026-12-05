@@ -14,4 +14,5 @@ by watching `JingtianLi's Learn C++ and make a Game from Scratch <https://www.ud
    :maxdepth: 2
    :caption: Contents:
 
-   1_SFML_usefull_commands
+   1_GameEngine_approach
+   2_SFML_usefull_commands
