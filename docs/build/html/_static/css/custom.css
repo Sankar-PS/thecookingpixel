@@ -1,5 +1,0 @@
-/* Target Sphinx code blocks and inline code literals in the Read the Docs theme */
-.rst-content .highlight pre, 
-.rst-content pre.literal-block {
-    font-size: 16px !important; /* Adjust to your preferred size */
-}
