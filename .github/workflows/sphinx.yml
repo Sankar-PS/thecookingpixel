@@ -29,20 +29,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
+      # - name: Setup Python
+      #   uses: actions/setup-python@v5
+      #   with:
+      #     python-version: '3.x'
 
-      - name: Install Sphinx
-        run: |
-          python -m pip install --upgrade pip
-          pip install sphinx
-          pip install sphinx_rtd_theme
+      # - name: Install Sphinx
+      #   run: |
+      #     python -m pip install --upgrade pip
+      #     pip install sphinx
+      #     pip install sphinx_rtd_theme
 
-      - name: Build documentation
-        run: |
-          sphinx-build -b html docs/source docs/build/html
+      # - name: Build documentation
+      #   run: |
+      #     sphinx-build -b html docs/source docs/build/html
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

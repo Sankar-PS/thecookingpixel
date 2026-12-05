@@ -73,6 +73,9 @@ sf::Event
 
     .. code-block:: cpp
 
+        // Create an Event instance
+        sf::Event windowEvent;
+        
         // the pollEvent method accepts argument as reference, that means
         // the outside windowEvent variable will update with the pollEvent method.
         while(m_renderWindow.pollEvent(windowEvent))
