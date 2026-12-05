@@ -6,9 +6,8 @@
 C++ Practice - Light Years Game Engine documentation
 ====================================================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+These are my personal notes while learning C++ 
+by watching `JingtianLi's Learn C++ and make a Game from Scratch <https://www.udemy.com/course/complete-game-development-series-04-making-a-game-with-c/?couponCode=KEEPLEARNING>`_
 
 
 .. toctree::
