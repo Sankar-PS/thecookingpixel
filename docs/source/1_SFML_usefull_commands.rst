@@ -61,3 +61,26 @@ sf::Clock
 
         return the time in seconds
 
+sf::Event
+---------
+
+    Defines a system event and it's parameters. We can store the **user input actions** in an Event.
+    for example when user closes the window, press a keyboard, mouse buttons, etc. we can store 
+    and call those actions in an Event instance.
+    
+    In the below code we can see that how the ``sf::RenderWindow`` gathering 
+    user actions and storing them in ``sf::Event``.
+
+    .. code-block:: cpp
+
+        // the pollEvent method accepts argument as reference, that means
+        // the outside windowEvent variable will update with the pollEvent method.
+        while(m_renderWindow.pollEvent(windowEvent))
+        {
+            if (windowEvent.type == sf::Event::EventType::Closed)
+            {
+                    m_renderWindow.close();
+            }
+        }
+
+
