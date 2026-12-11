@@ -1,0 +1,228 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMake Notes &mdash; C++ Practice - Light Years Game Engine 0.0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=0aff85e8" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d45e8c67"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="C++ notes" href="3_Cpp_notes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            C++ Practice - Light Years Game Engine
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="1_GameEngine_approach.html">2D Game Engine Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_SFML_usefull_commands.html">Usefull SFML commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_Cpp_notes.html">C++ notes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">CMake Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#confval-project"><code class="docutils literal notranslate"><span class="pre">project()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confval-target"><code class="docutils literal notranslate"><span class="pre">target</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confval-add_executable"><code class="docutils literal notranslate"><span class="pre">add_executable()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confval-message"><code class="docutils literal notranslate"><span class="pre">message()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confval-CMAKE_CURRENT_BINARY_DIR"><code class="docutils literal notranslate"><span class="pre">CMAKE_CURRENT_BINARY_DIR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confval-add_subdirectory"><code class="docutils literal notranslate"><span class="pre">add_subdirectory()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">C++ Practice - Light Years Game Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">CMake Notes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/4_CMake.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cmake-notes">
+<h1>CMake Notes<a class="headerlink" href="#cmake-notes" title="Link to this heading"></a></h1>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-project">
+<span class="sig-name descname"><span class="pre">project()</span></span><a class="headerlink" href="#confval-project" title="Link to this definition"></a></dt>
+<dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">project</span></code> in a cmake is <code class="docutils literal notranslate"><span class="pre">solution</span></code> in visual studio.</p></li>
+<li><p>we need to set the project as</p>
+<blockquote>
+<div><div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">project</span><span class="p">(</span><span class="s">my_openGL_project</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>we can get the project name later in the cmake using <code class="docutils literal notranslate"><span class="pre">PROJECT_NAME</span></code> variable.</p></li>
+</ul>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">message</span><span class="p">(</span><span class="s2">"my project name is: $</span><span class="si">{PROJECT_NAME}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">my project name is: my_openGL_project</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-target">
+<span class="sig-name descname"><span class="pre">target</span></span><a class="headerlink" href="#confval-target" title="Link to this definition"></a></dt>
+<dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> in a cmake is <code class="docutils literal notranslate"><span class="pre">.vcxproj</span> <span class="pre">project</span></code> in visual studio’s solution.</p></li>
+<li><p>A single cmake <code class="docutils literal notranslate"><span class="pre">project</span></code> can contain multiple <code class="docutils literal notranslate"><span class="pre">targets</span></code>.</p></li>
+<li><p>we need to set the target in the <code class="docutils literal notranslate"><span class="pre">add_executable</span></code> command.</p>
+<blockquote>
+<div><div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_executable</span><span class="p">(</span><span class="s">OpenGL_GameEngine</span><span class="w"> </span><span class="s">src/main.cpp</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>The <strong>target’s name OpenGL_GameEngine</strong> is very important for the entire cmake project.
+Because we need to use the exact same name when linking any libraries to that.</p>
+<p>for example like below:</p>
+<blockquote>
+<div><div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">OpenGL_GameEngine</span>
+<span class="w">    </span><span class="s">glfw</span>
+<span class="w">    </span><span class="s">glew_s</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-add_executable">
+<span class="sig-name descname"><span class="pre">add_executable()</span></span><a class="headerlink" href="#confval-add_executable" title="Link to this definition"></a></dt>
+<dd><p>If we want to compile our project as a an executable file, then we need to use the
+<code class="docutils literal notranslate"><span class="pre">add_executable</span></code> command.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_executable</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET_NAME</span><span class="o">}</span><span class="w"> </span><span class="s">src/main.cpp</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The most important thing to remember when building and linking a
+C++ project is</p>
+<dl class="simple">
+<dt>Build time</dt><dd><p><code class="docutils literal notranslate"><span class="pre">.lib</span></code> <strong>Static library</strong> or import library used by the linker.
+the entire code of the static library will be integrated into the exe when compiling.
+so no need to copy that library to the location where the <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file exits.</p>
+</dd>
+<dt>Runtime</dt><dd><p><code class="docutils literal notranslate"><span class="pre">.exe</span></code> our executable file.
+<code class="docutils literal notranslate"><span class="pre">.dll</span></code> <strong>dynamic library</strong> Required at runtime for dynamically linked libraries.
+The code of the <code class="docutils literal notranslate"><span class="pre">dll</span></code> library won’t copy into the exe when building it, so
+We should manually copy the <code class="docutils literal notranslate"><span class="pre">dll</span></code> file to the location where the <code class="docutils literal notranslate"><span class="pre">exe</span></code> file exits.</p>
+</dd>
+</dl>
+</div>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-message">
+<span class="sig-name descname"><span class="pre">message()</span></span><a class="headerlink" href="#confval-message" title="Link to this definition"></a></dt>
+<dd><p>We can print comments using <code class="docutils literal notranslate"><span class="pre">message</span></code> command like below</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">message</span><span class="p">(</span><span class="s2">"Current build dir: ${CMAKE_CURRENT_BINARY_DIR}"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-CMAKE_CURRENT_BINARY_DIR">
+<span class="sig-name descname"><span class="pre">CMAKE_CURRENT_BINARY_DIR</span></span><a class="headerlink" href="#confval-CMAKE_CURRENT_BINARY_DIR" title="Link to this definition"></a></dt>
+<dd><p>This will be used get the current build directory.
+for example we commonly specify the build dir when building
+the cmake like <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span></code> here the source cmakelists.txt
+is taking from the current dir <code class="docutils literal notranslate"><span class="pre">.</span></code> (dot means current dir), and
+all the build outputs will be stored in the <code class="docutils literal notranslate"><span class="pre">build</span></code> folder.
+so the <code class="docutils literal notranslate"><span class="pre">CMAKE_CURRENT_BINARY_DIR</span></code></p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-add_subdirectory">
+<span class="sig-name descname"><span class="pre">add_subdirectory()</span></span><a class="headerlink" href="#confval-add_subdirectory" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">add_subdirectory(thirdparty/glfw-3.4)</span></code> will be used to execute the cmakelists.txt from that given <cite>thirdparty/glfw-3.4</cite> directory.</p>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>we can add the output of the above build in a specific directory like below</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">thirdparty/glfw-3.4</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_BINARY_DIR}/glfw_build"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="3_Cpp_notes.html" class="btn btn-neutral float-left" title="C++ notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Sankar.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
