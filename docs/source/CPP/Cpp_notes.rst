@@ -1,9 +1,25 @@
 C++ notes
 =========
 
-* How to get the minimum and maximum capacity of a data type such as ``char``, ``int``, etc.. ?
 
-* We need to use the ``std::numeric_limits`` generic function to get.
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   Containers
+   Time
+
+Arrays are Contiguous
+    - Means there is no memory gaps between elements
+    - Arrays will store in the **Stack** memory
+        ``int[10]; // Store in Stack memory``
+    - Pointer Arrays will store in the **Heap** memory
+        ``int* b = new int[10]; // Store in the Heap memory``
+    
+
+Minumum & Maximum Capacity of Data Types
+    - How to get the minimum and maximum capacity of a data type such as ``char``, ``int``, etc.. ?
+    - We need to use the ``std::numeric_limits`` generic function to get.
 
 .. code-block:: cpp
 

@@ -9,7 +9,7 @@
   <title>C++ notes &mdash; C++ Practice - Light Years Game Engine 0.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=f74ee56a" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=0aff85e8" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -20,6 +20,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Containers" href="CPP/1_Containers.html" />
     <link rel="prev" title="Usefull SFML commands" href="2_SFML_usefull_commands.html" /> 
 </head>
 
@@ -46,7 +47,12 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="1_GameEngine_approach.html">2D Game Engine Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="2_SFML_usefull_commands.html">Usefull SFML commands</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">C++ notes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">C++ notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CPP/1_Containers.html">Containers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="4_CMake.html">CMake Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_OpenGL.html">OpenGL commands</a></li>
 </ul>
 
         </div>
@@ -75,10 +81,33 @@
              
   <section id="c-notes">
 <h1>C++ notes<a class="headerlink" href="#c-notes" title="Link to this heading"></a></h1>
-<ul class="simple">
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CPP/1_Containers.html">Containers</a></li>
+</ul>
+</div>
+<dl class="simple">
+<dt>Arrays are Contiguous</dt><dd><ul class="simple">
+<li><p>Means there is no memory gaps between elements</p></li>
+<li><dl class="simple">
+<dt>Arrays will store in the <strong>Stack</strong> memory</dt><dd><p><code class="docutils literal notranslate"><span class="pre">int[10];</span> <span class="pre">//</span> <span class="pre">Store</span> <span class="pre">in</span> <span class="pre">Stack</span> <span class="pre">memory</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Pointer Arrays will store in the <strong>Heap</strong> memory</dt><dd><p><code class="docutils literal notranslate"><span class="pre">int*</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">int[10];</span> <span class="pre">//</span> <span class="pre">Store</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">Heap</span> <span class="pre">memory</span></code></p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Minumum &amp; Maximum Capacity of Data Types</dt><dd><ul class="simple">
 <li><p>How to get the minimum and maximum capacity of a data type such as <code class="docutils literal notranslate"><span class="pre">char</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code>, etc.. ?</p></li>
 <li><p>We need to use the <code class="docutils literal notranslate"><span class="pre">std::numeric_limits</span></code> generic function to get.</p></li>
 </ul>
+</dd>
+</dl>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 
 <span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"minimum limit of a short: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">short</span><span class="o">&gt;::</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
@@ -122,6 +151,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="2_SFML_usefull_commands.html" class="btn btn-neutral float-left" title="Usefull SFML commands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="CPP/1_Containers.html" class="btn btn-neutral float-right" title="Containers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

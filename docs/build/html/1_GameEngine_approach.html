@@ -9,7 +9,7 @@
   <title>2D Game Engine Approach &mdash; C++ Practice - Light Years Game Engine 0.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=f74ee56a" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=0aff85e8" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -50,6 +50,8 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="2_SFML_usefull_commands.html">Usefull SFML commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_Cpp_notes.html">C++ notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_CMake.html">CMake Notes</a></li>
 </ul>
 
         </div>
@@ -143,6 +145,723 @@ Application --&gt; Game
 &quot;spouse&quot;: null
 }
 &#64;endjson"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-203dbb23ca9679e7c8beead533adf480b640c0d0.png" alt="&#64;startuml OpenGL_Ecosystem
+
+title OpenGL Ecosystem - Responsibilities and Architecture
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 13
+
+actor &quot;Application Developer&quot; as Developer
+
+package &quot;OpenGL Standardization&quot; {
+    component &quot;Khronos Group&quot; as Khronos
+    component &quot;OpenGL Specification&quot; as Specification
+    component &quot;OpenGL Registry&quot; as Registry
+}
+
+package &quot;Application Development&quot; {
+    component &quot;C++ Application&quot; as Application
+    component &quot;OpenGL Header Files&quot; as Headers
+    component &quot;GLEW / GLAD&quot; as Loader
+    component &quot;GLFW&quot; as GLFW
+}
+
+package &quot;GPU Vendor Implementations&quot; {
+    package &quot;NVIDIA&quot; {
+        component &quot;NVIDIA OpenGL Driver&quot; as NvidiaDriver
+        component &quot;NVIDIA GPU&quot; as NvidiaGPU
+    }
+
+    package &quot;AMD&quot; {
+        component &quot;AMD OpenGL Driver&quot; as AmdDriver
+        component &quot;AMD GPU&quot; as AmdGPU
+    }
+
+    package &quot;Intel&quot; {
+        component &quot;Intel OpenGL Driver&quot; as IntelDriver
+        component &quot;Intel GPU&quot; as IntelGPU
+    }
+}
+
+Developer --&gt; Application : Writes graphics application
+
+Khronos --&gt; Specification : Defines API behavior
+Khronos --&gt; Registry : Maintains API definitions,\nheaders and extensions
+
+Specification ..&gt; Headers : API declarations
+Registry ..&gt; Loader : Function definitions\nand extension metadata
+
+Headers --&gt; Application : Function declarations\nand constants
+Loader --&gt; Application : Runtime function loading
+GLFW --&gt; Application : Window and context creation
+
+Specification ..&gt; NvidiaDriver : Implementation must\nconform to specification
+Specification ..&gt; AmdDriver : Implementation must\nconform to specification
+Specification ..&gt; IntelDriver : Implementation must\nconform to specification
+
+Application --&gt; NvidiaDriver : OpenGL API calls
+Application --&gt; AmdDriver : OpenGL API calls
+Application --&gt; IntelDriver : OpenGL API calls
+
+NvidiaDriver --&gt; NvidiaGPU : Hardware commands
+AmdDriver --&gt; AmdGPU : Hardware commands
+IntelDriver --&gt; IntelGPU : Hardware commands
+
+note bottom of Khronos
+Khronos defines and maintains
+the OpenGL API specification.
+It does not implement every
+vendor's graphics driver.
+end note
+
+note bottom of Loader
+GLEW and GLAD are function
+loading libraries.
+
+They are not OpenGL drivers.
+end note
+
+note bottom of NvidiaDriver
+Vendor drivers implement the
+OpenGL API for their hardware.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-af01a2e8e99cb935cc580aea02fa96721476e4f1.png" alt="&#64;startuml CPP_Compilation_Pipeline
+
+title C++ Compilation and Linking Pipeline
+
+skinparam shadowing false
+skinparam activity {
+    BackgroundColor #E8F1FA
+    BorderColor #315A7D
+    DiamondBackgroundColor #FFF2CC
+    DiamondBorderColor #B7950B
+    ArrowColor #555555
+}
+
+start
+
+:Write C++ source code;
+note right
+main.cpp
+
+#include &lt;GL/glew.h&gt;
+
+int main()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+}
+end note
+
+:Preprocessor;
+
+note right
+Processes:
+- #include
+- #define
+- #ifdef
+- #ifndef
+- Conditional compilation
+
+Expands macros and includes
+header contents.
+
+Does NOT insert the actual
+driver implementation.
+end note
+
+:Preprocessed source code;
+
+:Compiler;
+
+note right
+Compiler:
+- Checks syntax
+- Performs type checking
+- Generates machine code
+- Creates object file
+
+Example:
+main.obj
+end note
+
+:Object file generated;
+
+:Linker;
+
+note right
+Linker:
+- Resolves external symbols
+- Links static libraries
+- Processes import libraries
+- Creates executable
+
+Example:
+Game.exe
+end note
+
+:Executable generated;
+
+note right
+Executable may contain:
+- Machine instructions
+- Imported DLL references
+- Relocation information
+- Other executable metadata
+end note
+
+stop
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-a4a68cef33b30f59e7f36a693385b34b0761c1fe.png" alt="&#64;startuml OpenGL_Declaration_Implementation
+
+title OpenGL - API Declaration vs Vendor Implementation
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package &quot;Khronos OpenGL API&quot; {
+
+    class &quot;OpenGL Header&quot; as Header {
+        +typedef unsigned int GLbitfield
+        +void glClear(GLbitfield mask)
+        +void glCreateShader(GLenum type)
+        --
+        Function declarations
+        Constants
+        Data types
+    }
+
+    class &quot;OpenGL Specification&quot; as Spec {
+        +Defines glClear behavior
+        +Defines glCreateShader behavior
+        +Defines API requirements
+        +Defines supported versions
+    }
+
+    Header ..&gt; Spec : Represents API declarations
+}
+
+package &quot;NVIDIA Implementation&quot; {
+
+    class &quot;NVIDIA OpenGL Driver&quot; as Nvidia {
+        +glClear implementation
+        +glCreateShader implementation
+        +Shader compiler
+        +Command submission
+        --
+        Proprietary implementation
+    }
+
+    class &quot;NVIDIA GPU&quot; as NvidiaGPU {
+        +Executes GPU commands
+        +Graphics processing
+    }
+
+    Nvidia --&gt; NvidiaGPU : Submits hardware commands
+}
+
+package &quot;AMD Implementation&quot; {
+
+    class &quot;Mesa RadeonSI Driver&quot; as AMD {
+        +glClear implementation
+        +glCreateShader implementation
+        +Shader compiler
+        +Command submission
+        --
+        Open-source implementation
+    }
+
+    class &quot;AMD GPU&quot; as AMDGPU {
+        +Executes GPU commands
+        +Graphics processing
+    }
+
+    AMD --&gt; AMDGPU : Submits hardware commands
+}
+
+package &quot;Intel Implementation&quot; {
+
+    class &quot;Mesa Intel Driver&quot; as Intel {
+        +OpenGL implementation
+        +Shader compiler
+        +Command submission
+        --
+        Open-source implementation
+    }
+
+    class &quot;Intel GPU&quot; as IntelGPU {
+        +Executes GPU commands
+        +Graphics processing
+    }
+
+    Intel --&gt; IntelGPU : Submits hardware commands
+}
+
+Header ..&gt; Nvidia : Declares API used by application
+Header ..&gt; AMD : Declares API used by application
+Header ..&gt; Intel : Declares API used by application
+
+Spec ..&gt; Nvidia : Must conform to supported API
+Spec ..&gt; AMD : Must conform to supported API
+Spec ..&gt; Intel : Must conform to supported API
+
+note bottom of Header
+Header declaration is not the
+actual driver implementation.
+end note
+
+note bottom of Nvidia
+Actual NVIDIA driver internals
+are generally proprietary.
+end note
+
+note bottom of AMD
+Mesa provides source code for
+its AMD RadeonSI implementation.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-a0b6205a524fb54ecd81f962f00984dac65bf8c9.png" alt="&#64;startuml OpenGL_Runtime_Execution
+
+title OpenGL Runtime Execution - Application to GPU
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor User
+
+participant &quot;C++ Application&quot; as App
+participant &quot;GLFW&quot; as GLFW
+participant &quot;OpenGL Loader\n(GLEW)&quot; as GLEW
+participant &quot;Operating System\nDynamic Loader&quot; as OS
+participant &quot;OpenGL Driver&quot; as Driver
+participant &quot;GPU Command Processor&quot; as CommandProcessor
+participant &quot;GPU Hardware&quot; as GPU
+
+== Application Startup ==
+
+User -&gt; App : Launch application
+activate App
+
+App -&gt; OS : Load executable and dependencies
+activate OS
+
+OS -&gt; OS : Map executable into memory
+OS -&gt; OS : Load required shared libraries / DLLs
+
+OS --&gt; App : Application ready
+deactivate OS
+
+== OpenGL Context Creation ==
+
+App -&gt; GLFW : glfwInit()
+activate GLFW
+GLFW --&gt; App : Initialization successful
+
+App -&gt; GLFW : glfwCreateWindow(...)
+GLFW -&gt; OS : Create native window
+GLFW -&gt; Driver : Request OpenGL context
+Driver --&gt; GLFW : OpenGL context created
+GLFW --&gt; App : Return GLFWwindow*
+
+deactivate GLFW
+
+note over App,Driver
+A valid OpenGL context is required
+before loading and using OpenGL
+functions through the loader.
+end note
+
+== OpenGL Function Loading ==
+
+App -&gt; GLEW : glewInit()
+activate GLEW
+
+GLEW -&gt; Driver : Request OpenGL function addresses
+Driver --&gt; GLEW : Return function addresses
+
+GLEW -&gt; GLEW : Store function pointers
+GLEW --&gt; App : Initialization successful
+
+deactivate GLEW
+
+== OpenGL Rendering ==
+
+loop Every rendering iteration
+
+    App -&gt; GLFW : glfwPollEvents()
+    GLFW --&gt; App : Processed window events
+
+    App -&gt; App : Update application state
+
+    App -&gt; Driver : glClear(GL_COLOR_BUFFER_BIT)
+    activate Driver
+
+    Driver -&gt; Driver : Validate OpenGL state
+    Driver -&gt; Driver : Prepare GPU commands
+
+    Driver -&gt; CommandProcessor : Submit command buffer
+    activate CommandProcessor
+
+    CommandProcessor -&gt; GPU : Execute graphics commands
+    activate GPU
+
+    GPU --&gt; CommandProcessor : Processing progresses
+    deactivate GPU
+
+    CommandProcessor --&gt; Driver : Submission / completion progress
+    deactivate CommandProcessor
+
+    Driver --&gt; App : Return from API call
+    deactivate Driver
+
+    App -&gt; GLFW : glfwSwapBuffers(window)
+    GLFW -&gt; OS : Present rendered framebuffer
+    OS --&gt; GLFW : Presentation request handled
+    GLFW --&gt; App : Return
+
+end
+
+== Application Shutdown ==
+
+App -&gt; GLFW : glfwTerminate()
+GLFW --&gt; App : Resources released
+
+App --&gt; User : Application exits
+deactivate App
+
+note over Driver,GPU
+GPU execution is generally asynchronous.
+
+Returning from an OpenGL call does not
+necessarily mean that the GPU has finished
+executing the submitted commands.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-973ad92b976b65b18ff8163eda2860d3c2dfe2dd.png" alt="&#64;startuml OpenGL_Function_Pointer_Loading
+
+title OpenGL Function Pointer - Dynamic Loading Mechanism
+
+autonumber
+skinparam shadowing false
+
+actor Developer
+participant &quot;C++ Application&quot; as App
+participant &quot;GLEW Header&quot; as Header
+participant &quot;GLEW Library&quot; as GLEW
+participant &quot;OpenGL Context&quot; as Context
+participant &quot;OpenGL Driver&quot; as Driver
+
+== Compile Time ==
+
+Developer -&gt; App : Write glCreateShader(...)
+
+App -&gt; Header : Include &lt;GL/glew.h&gt;
+
+Header -&gt; Header : Declare function pointer type
+
+note right of Header
+Conceptual example:
+
+typedef GLuint
+(*PFNGLCREATESHADERPROC)
+(GLenum type);
+
+Creates a function pointer type.
+end note
+
+Header -&gt; Header : Declare function pointer variable
+
+note right of Header
+Conceptual example:
+
+PFNGLCREATESHADERPROC
+glCreateShaderPtr;
+end note
+
+Header --&gt; App : Provide declarations and macros
+
+== Runtime Initialization ==
+
+App -&gt; Context : Create and activate OpenGL context
+Context --&gt; App : Context available
+
+App -&gt; GLEW : glewInit()
+
+activate GLEW
+
+GLEW -&gt; Driver : Request address of glCreateShader
+activate Driver
+
+Driver -&gt; Driver : Locate supported implementation
+Driver --&gt; GLEW : Return function address
+
+deactivate Driver
+
+GLEW -&gt; GLEW : Store address in function pointer
+
+note right of GLEW
+Conceptual assignment:
+
+glCreateShaderPtr =
+    returnedAddress;
+end note
+
+GLEW --&gt; App : Initialization complete
+
+deactivate GLEW
+
+== Function Invocation ==
+
+App -&gt; GLEW : glCreateShader(GL_VERTEX_SHADER)
+
+GLEW -&gt; GLEW : Resolve API name to function pointer
+
+GLEW -&gt; Driver : Invoke function through pointer
+
+activate Driver
+Driver -&gt; Driver : Execute OpenGL implementation
+Driver --&gt; GLEW : Return shader object ID
+deactivate Driver
+
+GLEW --&gt; App : Return shader object ID
+
+note over App,Driver
+The actual GLEW implementation uses
+generated declarations, macros and
+platform-specific loading mechanisms.
+
+This sequence illustrates the
+underlying concept.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-eaaf1f7f49c1a3d4aea414bbcb2002145da0db85.png" alt="&#64;startuml Function_Pointer_Typedef
+
+title Function Pointer - Understanding typedef
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class &quot;Function Declaration&quot; as Declaration {
+    +void glClear(unsigned int mask)
+}
+
+class &quot;Function Pointer Type&quot; as PointerType {
+    +typedef void (*PFNGLCLEARPROC)(unsigned int)
+}
+
+class &quot;Function Pointer Variable&quot; as PointerVariable {
+    +PFNGLCLEARPROC glClearPtr
+    +glClearPtr = functionAddress
+}
+
+class &quot;Function Implementation&quot; as Implementation {
+    +void glClear(unsigned int mask)
+    --
+    Actual implementation
+}
+
+Declaration ..&gt; PointerType : Same function signature
+PointerType ..&gt; PointerVariable : Defines variable type
+Implementation --&gt; PointerVariable : Address stored
+
+note bottom of PointerType
+typedef creates a type alias.
+
+It does not create a function.
+It does not implement a function.
+It does not obtain a function address.
+end note
+
+note bottom of PointerVariable
+A function pointer stores
+the address of a callable function.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-cc3df6cf0d7e5c0a1c225f5524a15cc4c261423b.png" alt="&#64;startuml Windows_OpenGL_Linking_Loading
+
+title Windows OpenGL - Direct Linking vs Runtime Loading
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+
+package &quot;Application Build Time&quot; {
+
+    component &quot;C++ Application\n(main.cpp)&quot; as App
+    component &quot;OpenGL Header\n(glew.h)&quot; as Header
+    component &quot;GLEW Import Library\n(glew32.lib)&quot; as GLEWLib
+    component &quot;Windows OpenGL Import Library\n(opengl32.lib)&quot; as OpenGLLib
+    component &quot;Linker&quot; as Linker
+
+    App --&gt; Header : Include declarations
+    App --&gt; GLEWLib : Link GLEW
+    App --&gt; OpenGLLib : Link OpenGL 1.1 imports
+
+    GLEWLib --&gt; Linker : Library symbols
+    OpenGLLib --&gt; Linker : DLL import symbols
+    App --&gt; Linker : Object files
+
+    Linker --&gt; Linker : Resolve link-time symbols
+
+    artifact &quot;Game.exe&quot; as EXE
+}
+
+package &quot;Application Runtime&quot; {
+
+    component &quot;Windows Loader&quot; as WindowsLoader
+
+    component &quot;opengl32.dll&quot; as OpenGLDLL
+    component &quot;glew32.dll&quot; as GLEWDLL
+
+    component &quot;OpenGL Driver\nVendor implementation&quot; as Driver
+
+    component &quot;wglGetProcAddress()&quot; as WGL
+
+    component &quot;GPU Hardware&quot; as GPU
+
+    EXE --&gt; WindowsLoader : Start executable
+
+    WindowsLoader --&gt; GLEWDLL : Load dependency
+    WindowsLoader --&gt; OpenGLDLL : Load dependency
+
+    OpenGLDLL --&gt; Driver : OpenGL dispatch
+
+    GLEWDLL --&gt; WGL : Obtain modern function addresses
+    WGL --&gt; Driver : Query active implementation
+
+    Driver --&gt; WGL : Return function address
+    WGL --&gt; GLEWDLL : Return function address
+
+    GLEWDLL --&gt; EXE : Store function pointers
+
+    EXE --&gt; OpenGLDLL : Call glClear()
+    EXE --&gt; GLEWDLL : Call modern OpenGL function
+
+    Driver --&gt; GPU : Submit hardware commands
+}
+
+note bottom of OpenGLLib
+opengl32.lib is an import library.
+
+It helps the linker establish
+references to opengl32.dll exports.
+end note
+
+note bottom of WGL
+wglGetProcAddress() obtains
+addresses of supported OpenGL
+functions from the active context.
+
+It requires a valid current
+OpenGL context.
+end note
+
+note bottom of GPU
+The GPU executes hardware commands,
+not C++ function calls.
+end note
+
+&#64;enduml"/>
+</p>
+<p class="plantuml">
+<img src="_images/plantuml-7d50399f47a8f60d957d21b36936a410a86827ef.png" alt="&#64;startuml GPU_Driver_Implementations
+
+title GPU Vendors - OpenGL Driver Implementations
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package &quot;OpenGL Standard&quot; {
+    component &quot;Khronos Group&quot; as Khronos
+    component &quot;OpenGL Specification&quot; as Spec
+}
+
+package &quot;NVIDIA Ecosystem&quot; {
+    component &quot;NVIDIA OpenGL Driver&quot; as NvidiaDriver
+    component &quot;NVIDIA GPU Hardware&quot; as NvidiaGPU
+
+    artifact &quot;Proprietary Driver Source&quot; as NvidiaSource
+
+    NvidiaDriver --&gt; NvidiaGPU
+    NvidiaSource ..&gt; NvidiaDriver : Internal implementation\nnot generally public
+}
+
+package &quot;AMD Ecosystem&quot; {
+    component &quot;Mesa RadeonSI&quot; as RadeonSI
+    component &quot;AMD Kernel Driver&quot; as AmdKernel
+    component &quot;AMD GPU Hardware&quot; as AmdGPU
+
+    artifact &quot;Mesa Source Code&quot; as MesaSource
+
+    MesaSource ..&gt; RadeonSI : Open-source implementation
+    RadeonSI --&gt; AmdKernel : Kernel interface
+    AmdKernel --&gt; AmdGPU
+}
+
+package &quot;Intel Ecosystem&quot; {
+    component &quot;Mesa Intel Driver&quot; as IntelDriver
+    component &quot;Intel Kernel Driver&quot; as IntelKernel
+    component &quot;Intel GPU Hardware&quot; as IntelGPU
+
+    artifact &quot;Mesa Source Code&quot; as IntelSource
+
+    IntelSource ..&gt; IntelDriver : Open-source implementation
+    IntelDriver --&gt; IntelKernel
+    IntelKernel --&gt; IntelGPU
+}
+
+Spec ..&gt; NvidiaDriver : API requirements
+Spec ..&gt; RadeonSI : API requirements
+Spec ..&gt; IntelDriver : API requirements
+
+note bottom of Khronos
+Khronos specifies API behavior.
+Vendors implement the API.
+end note
+
+note bottom of MesaSource
+Mesa is an open-source graphics
+driver project.
+
+Its source includes OpenGL
+implementations for multiple GPUs.
+end note
+
+note bottom of NvidiaSource
+NVIDIA's complete graphics
+driver implementation is
+generally not publicly available.
+
+Some NVIDIA components and
+related projects are open-source.
+end note
+
+&#64;enduml"/>
 </p>
 </section>
 </section>

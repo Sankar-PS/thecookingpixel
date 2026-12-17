@@ -3,7 +3,7 @@ CMake Notes
 
 .. confval:: project()
 
-    - ``project`` in a cmake is ``solution`` in visual studio.
+    - ``project`` in a cmake is a ``solution`` in visual studio.
     - we need to set the project as
 
         .. code-block:: cmake
