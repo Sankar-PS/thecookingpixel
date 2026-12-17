@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mesuring Time &mdash; C++ Practice - Light Years Game Engine 0.0.1 documentation</title>
+  <title>Mesuring Time &mdash; My Learning Notes 0.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=0aff85e8" />
@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="CMake Notes" href="../4_CMake.html" />
+    <link rel="next" title="Light Years Game Engine Practice Notes" href="../1_GameEngine_approach.html" />
     <link rel="prev" title="Containers" href="Containers.html" /> 
 </head>
 
@@ -33,7 +33,7 @@
           
           
           <a href="../index.html" class="icon icon-home">
-            C++ Practice - Light Years Game Engine
+            My Learning Notes
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -45,9 +45,8 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../1_GameEngine_approach.html">2D Game Engine Approach</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../2_SFML_usefull_commands.html">Usefull SFML commands</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="Cpp_notes.html">C++ notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="numeric_limits.html">How to get Minumum &amp; Maximum Capacity of Data Types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Containers.html">Containers</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Mesuring Time</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#display-the-time-in-understanding-format">Display the time in understanding format</a></li>
@@ -56,6 +55,8 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../1_GameEngine_approach.html">Light Years Game Engine Practice Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2_SFML_usefull_commands.html">Usefull SFML commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../4_CMake.html">CMake Notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../5_OpenGL.html">OpenGL commands</a></li>
 </ul>
@@ -66,7 +67,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">C++ Practice - Light Years Game Engine</a>
+          <a href="../index.html">My Learning Notes</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -94,7 +95,7 @@
 </ul>
 <section id="display-the-time-in-understanding-format">
 <h2>Display the time in understanding format<a class="headerlink" href="#display-the-time-in-understanding-format" title="Link to this heading"></a></h2>
-<p>By default the <code class="docutils literal notranslate"><span class="pre">chrono::duration&lt;T&gt;.count()</span></code> time will print the time in 1.132e-06 means 1132/1000000 or
+<p>By default the <code class="docutils literal notranslate"><span class="pre">chrono::duration&lt;T&gt;.count()</span></code> time will print the time like 1.132e-06 means 1132/1000000 or
 0.000001132, we can convert this into micro seconds like below</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 
@@ -142,7 +143,7 @@ and add an element into it.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="Containers.html" class="btn btn-neutral float-left" title="Containers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../4_CMake.html" class="btn btn-neutral float-right" title="CMake Notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../1_GameEngine_approach.html" class="btn btn-neutral float-right" title="Light Years Game Engine Practice Notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

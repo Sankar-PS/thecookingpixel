@@ -7,7 +7,7 @@ Mesuring Time
 
 Display the time in understanding format
 --------------------------------------------
-By default the ``chrono::duration<T>.count()`` time will print the time in 1.132e-06 means 1132/1000000 or
+By default the ``chrono::duration<T>.count()`` time will print the time like 1.132e-06 means 1132/1000000 or
 0.000001132, we can convert this into micro seconds like below
 
 .. code-block:: cpp

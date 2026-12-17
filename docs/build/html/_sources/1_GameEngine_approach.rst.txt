@@ -1,5 +1,10 @@
-2D Game Engine Approach
-=======================
+
+Light Years Game Engine Practice Notes
+====================================================
+
+These are my personal notes while learning C++ 
+by watching `JingtianLi's Learn C++ and make a Game from Scratch <https://www.udemy.com/course/complete-game-development-series-04-making-a-game-with-c/?couponCode=KEEPLEARNING>`_
+
 
 Application Class
 -----------------

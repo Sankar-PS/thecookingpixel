@@ -8,7 +8,7 @@
 
 import os
 
-project = 'C++ Practice - Light Years Game Engine'
+project = 'My Learning Notes'
 copyright = '2026, Sankar'
 author = 'Sankar'
 release = '0.0.1'
